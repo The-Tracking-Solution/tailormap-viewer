@@ -12,11 +12,10 @@ boolean; no schema migration is required.
 
 Supported HTTPS links include YouTube `/embed/VIDEO_ID`, `/watch?v=VIDEO_ID`,
 `/live/VIDEO_ID`, `/shorts/VIDEO_ID` and `youtu.be/VIDEO_ID` shortlinks. Only exact
-YouTube hosts and valid 11-character video IDs are accepted. Other providers
+YouTube hosts and valid 11-character video IDs are accepted. Unsupported providers
 remain ordinary attribute values. Recognition is independent of attribute or
 layer names; it works for the webcams layer's `url` attribute without
-domain-specific code. Per-layer/attribute configuration and other stream types
-are possible future work, not supported by this version. Recognizing a URL does
+domain-specific code. Per-layer/attribute configuration is not yet included in this branch. Recognizing a URL does
 not establish that the video exists, is live, or permits embedding.
 
 The original attribute and filtering remain available. A player is loaded only
@@ -55,3 +54,26 @@ Test object: Openbare ruimte → webcams → 13 / Zuid-Zuid-West, attribute `url
 
 Browser acceptance is separate from unit tests: jsdom does not play YouTube.
 No PR to Tailormap/B3Partners is part of this implementation.
+
+
+## NetcamViewer Live
+
+Supported HTTPS camera links use the exact host
+live.netcamviewer.nl and the route /CAMERA-SLUG/NUMERIC-ID,
+optionally ending in .html or a trailing slash.
+
+The player URL is reconstructed from validated path segments.
+Credentials, non-default ports and arbitrary source query
+parameters are not accepted or forwarded.
+
+Playback requires an explicit user action. Refreshing the
+same feature and camera preserves playback. Changing the
+feature, camera or provider stops playback.
+
+Browser acceptance must verify playback, external source
+links, stopping, switching, fullscreen and mobile sizing.
+A loaded iframe does not establish that a camera is live.
+Provider embedding restrictions must be respected.
+
+Per-attribute video configuration is maintained separately
+and requires the matching API extension when integrated.
