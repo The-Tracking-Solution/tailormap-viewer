@@ -106,3 +106,13 @@ repeat a YouTube and NetcamViewer check. URL recognition is not confirmation of
 a working stream or embedding permission. Provider domain restrictions, disabled
 public pages and camera availability can still prevent playback; do not bypass
 these restrictions or copy temporary underlying media tokens.
+
+## RTSP.me and StreamPartner
+
+The video renderer also recognizes supported RTSP.me and
+StreamPartner player URLs. Only validated provider URLs
+are eligible for embedded playback.
+
+Browser acceptance must cover playback, external source
+links, provider switching and player cleanup.
+Provider access and embedding restrictions remain applicable.
