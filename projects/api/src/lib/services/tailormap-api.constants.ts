@@ -1,3 +1,5 @@
+import { HttpContextToken } from '@angular/common/http';
+
 /**
  * Returns the path the application is deployed on, without the locale subdirectory added by a localized build, always ending with a
  * slash. For example `/` for a normal deployment, or `/pull-request/123/branch-name/` when built with that `--base-href`.
@@ -23,6 +25,7 @@ export const getApplicationBasePath = (): string => {
 };
 
 export class TailormapApiConstants {
+  public static readonly SUPPRESS_LOGIN_REDIRECT = new HttpContextToken(() => false);
   public static BASE_URL = `${getApplicationBasePath()}api`;
   public static LOGIN_URL = `${TailormapApiConstants.BASE_URL}/login`;
   public static LOGOUT_URL = `${TailormapApiConstants.BASE_URL}/logout`;
