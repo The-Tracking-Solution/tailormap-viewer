@@ -118,3 +118,9 @@ export default class OlExtTransform extends Pointer {
 }
 
 declare function $localize(messageParts: TemplateStringsArray, ...expressions: readonly any[]): string;
+
+declare module 'jsts/org/locationtech/jts/operation/distance.js' {
+  export class DistanceOp {
+    public static distance(first: unknown, second: unknown): number;
+  }
+}
