@@ -778,6 +778,14 @@
         <source>Object Information</source>
         <target>Objektinformationen</target>
       </trans-unit>
+      <trans-unit id="core.feature-info.open-youtube" datatype="html">
+        <source>Open in YouTube</source>
+        <target>In YouTube öffnen</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.play-video" datatype="html">
+        <source>Play video</source>
+        <target>Video abspielen</target>
+      </trans-unit>
       <trans-unit id="core.feature-info.previous" datatype="html">
         <source>Previous</source>
         <target>Vorherige</target>
@@ -797,6 +805,18 @@
       <trans-unit id="core.feature-info.share-feature-not-copied" datatype="html">
         <source>Failed to copy link to clipboard</source>
         <target>Link konnte nicht in die Zwischenablage kopiert werden</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.stop-video" datatype="html">
+        <source>Stop video</source>
+        <target>Video stoppen</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.video-fallback" datatype="html">
+        <source>If playback is unavailable, open the video in YouTube.</source>
+        <target>Wenn die Wiedergabe nicht verfügbar ist, öffnen Sie das Video in YouTube.</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.video-title" datatype="html">
+        <source>YouTube video</source>
+        <target>YouTube-Video</target>
       </trans-unit>
       <trans-unit id="core.filter.add-spatial-filter" datatype="html">
         <source>Add spatial filter</source>
@@ -1217,6 +1237,30 @@
       <trans-unit id="core.info.info" datatype="html">
         <source>Info</source>
         <target>Info</target>
+      </trans-unit>
+      <trans-unit id="core.layer-alerts.empty" datatype="html">
+        <source>No matching changes detected.</source>
+        <target>Keine passenden Statusänderungen erkannt.</target>
+      </trans-unit>
+      <trans-unit id="core.layer-alerts.show-on-map" datatype="html">
+        <source>Show on map</source>
+        <target>Auf der Karte anzeigen</target>
+      </trans-unit>
+      <trans-unit id="core.layer-alerts.title" datatype="html">
+        <source>Map alerts (<x id="INTERPOLATION" equiv-text="{{ visibleAlerts().length }}"/>)</source>
+        <target>Kartenmeldungen (<x id="INTERPOLATION" equiv-text="{{ visibleAlerts().length }}"/>)</target>
+      </trans-unit>
+      <trans-unit id="core.layer-alerts.transition" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ alert.label }}"/>: <x id="INTERPOLATION_1" equiv-text="{{ alert.from }}"/> → <x id="INTERPOLATION_2" equiv-text="{{ alert.to }}"/></source>
+        <target><x id="INTERPOLATION" equiv-text="{{ alert.label }}"/>: <x id="INTERPOLATION_1" equiv-text="{{ alert.from }}"/> → <x id="INTERPOLATION_2" equiv-text="{{ alert.to }}"/></target>
+      </trans-unit>
+      <trans-unit id="core.layer-alerts.unavailable" datatype="html">
+        <source>No complete layer data available. Checking again shortly.</source>
+        <target>Keine vollständigen Ebenendaten verfügbar. Die Ebene wird in Kürze erneut geprüft.</target>
+      </trans-unit>
+      <trans-unit id="core.layer-alerts.waiting" datatype="html">
+        <source>Waiting for the first complete layer check.</source>
+        <target>Die erste vollständige Ebenenprüfung steht noch aus.</target>
       </trans-unit>
       <trans-unit id="core.legend.legend" datatype="html">
         <source>Legend</source>
@@ -1722,6 +1766,158 @@
       <trans-unit id="core.user-login-check-viewer-message" datatype="html">
         <source>You are logged out and might need to login again</source>
         <target>Sie sind abgemeldet und müssen sich möglicherweise erneut anmelden</target>
+      </trans-unit>
+          <trans-unit id="core.toolbar.coordinate-picker-latitude" datatype="html">
+        <source>Latitude</source>
+        <target>Breitengrad</target>
+      </trans-unit>
+      <trans-unit id="core.toolbar.coordinate-picker-longitude" datatype="html">
+        <source>Longitude</source>
+        <target>Längengrad</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.waiting" datatype="html">
+        <source>Waiting for a completed WMS fetch</source>
+        <target>Warten auf einen abgeschlossenen WMS-Abruf</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.hidden" datatype="html">
+        <source>Layer hidden; automatic refresh paused</source>
+        <target>Ebene ausgeblendet; automatische Aktualisierung pausiert</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.no-3d" datatype="html">
+        <source>Fetch status is not supported in 3D yet</source>
+        <target>Abrufstatus wird in 3D noch nicht unterstützt</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.out-of-scale" datatype="html">
+        <source>Outside scale range; no image fetch expected</source>
+        <target>Außerhalb des Maßstabsbereichs; kein Bildabruf erwartet</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.unavailable" datatype="html">
+        <source>Fetch status unavailable; this preview supports WMS only</source>
+        <target>Abrufstatus nicht verfügbar; diese Vorschau unterstützt nur WMS</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.error" datatype="html">
+        <source>WMS fetch failed or partially failed</source>
+        <target>WMS-Abruf ganz oder teilweise fehlgeschlagen</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.stale" datatype="html">
+        <source>Display may be outdated; no recent successful fetch</source>
+        <target>Anzeige möglicherweise veraltet; kein kürzlich erfolgreicher Abruf</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.loading" datatype="html">
+        <source>Fetching WMS image</source>
+        <target>WMS-Bild wird abgerufen</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.success" datatype="html">
+        <source>WMS fetch completed</source>
+        <target>WMS-Abruf abgeschlossen</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.last" datatype="html">
+        <source>Last successful fetch</source>
+        <target>Letzter erfolgreicher Abruf</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.never" datatype="html">
+        <source>Not yet confirmed</source>
+        <target>Noch nicht bestätigt</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.next" datatype="html">
+        <source>Next scheduled refresh</source>
+        <target>Nächste geplante Aktualisierung</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.no-schedule" datatype="html">
+        <source>No refresh scheduled</source>
+        <target>Keine Aktualisierung geplant</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.delayed" datatype="html">
+        <source>Refresh overdue; browser scheduling may be delayed</source>
+        <target>Aktualisierung überfällig; Browser-Zeitplanung kann verzögert sein</target>
+      </trans-unit>
+      <trans-unit id="core.refresh.disclaimer" datatype="html">
+        <source>Fetch status does not confirm the age of the source data</source>
+        <target>Abrufstatus bestätigt nicht die Aktualität der Quelldaten</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.player-title" datatype="html">
+        <source>Video player</source>
+        <target>Videoplayer</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.open-netcamviewer" datatype="html">
+        <source>Open in NetcamViewer</source>
+        <target>In NetcamViewer öffnen</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.video-provider-fallback" datatype="html">
+        <source>If playback is unavailable, open the video at its source.</source>
+        <target>Wenn die Wiedergabe nicht verfügbar ist, öffnen Sie das Video bei der Quelle.</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.open-ipcamlive" datatype="html">
+        <source>Open in IPCamLive</source>
+        <target>In IPCamLive öffnen</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.open-rtspme" datatype="html">
+        <source>Open in rtsp.me</source>
+        <target>In rtsp.me öffnen</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.open-streampartner" datatype="html">
+        <source>Open in StreamPartner</source>
+        <target>In StreamPartner öffnen</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.open-video-source" datatype="html">
+        <source>Open video source</source>
+        <target>Videoquelle öffnen</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.hls-video-label" datatype="html">
+        <source>Live video</source>
+        <target>Livevideo</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.hls-loading" datatype="html">
+        <source>Loading live video…</source>
+        <target>Livevideo wird geladen…</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.hls-paused" datatype="html">
+        <source>Press Play in the video controls to continue.</source>
+        <target>Drücken Sie in der Videosteuerung auf Wiedergabe, um fortzufahren.</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.hls-unsupported" datatype="html">
+        <source>This browser cannot play this stream. Open the video source.</source>
+        <target>Dieser Browser kann diesen Stream nicht abspielen. Öffnen Sie die Videoquelle.</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.hls-error" datatype="html">
+        <source>The stream could not be played. Stop and try again, or open the video source.</source>
+        <target>Der Stream konnte nicht abgespielt werden. Stoppen Sie ihn und versuchen Sie es erneut oder öffnen Sie die Videoquelle.</target>
+      </trans-unit>
+      <trans-unit id="core.profile.save-start-extent" datatype="html">
+        <source>Use current map as personal start position</source>
+        <target>Aktuelle Karte als persönliche Startposition verwenden</target>
+      </trans-unit>
+      <trans-unit id="core.profile.clear-start-extent" datatype="html">
+        <source>Clear personal start position</source>
+        <target>Persönliche Startposition löschen</target>
+      </trans-unit>
+      <trans-unit id="core.profile.start-extent-saved" datatype="html">
+        <source>Personal start position saved</source>
+        <target>Persönliche Startposition gespeichert</target>
+      </trans-unit>
+      <trans-unit id="core.profile.start-extent-cleared" datatype="html">
+        <source>Application start position restored</source>
+        <target>Startposition der Anwendung wiederhergestellt</target>
+      </trans-unit>
+      <trans-unit id="core.profile.start-extent-error" datatype="html">
+        <source>Could not update personal start position</source>
+        <target>Persönliche Startposition konnte nicht aktualisiert werden</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.follow-feature" datatype="html">
+        <source>Follow feature</source>
+        <target>Objekt verfolgen</target>
+      </trans-unit>
+      <trans-unit id="core.feature-info.stop-following" datatype="html">
+        <source>Stop following feature</source>
+        <target>Objekt nicht mehr verfolgen</target>
+      </trans-unit>
+      <trans-unit id="core.layer-alerts.outside-view" datatype="html">
+        <source>Outside the map</source>
+        <target>Außerhalb der Karte</target>
+      </trans-unit>
+      <trans-unit id="core.layer-alerts.rule-unavailable" datatype="html">
+        <source>Waiting for complete data for this rule. Retrying shortly.</source>
+        <target>Warten auf vollständige Daten für diese Regel. Ein neuer Versuch folgt.</target>
       </trans-unit>
     </body>
   </file>

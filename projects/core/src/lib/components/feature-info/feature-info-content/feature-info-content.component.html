@@ -12,12 +12,18 @@
           <div class="toggle attributes-toggle" (click)="toggleAttributes()"><mat-icon [svgIcon]="attributesToggleIcon()"></mat-icon></div>
         }
         <div class="content attributes-list">
-          @for (att of feature.sortedAttributes; track att) {
+          @for (att of feature.sortedAttributes; track att.key) {
             @if (shouldShowAttribute(att)) {
               <div class="row">
                 <strong>{{att.label}}</strong>
                 <div class="row-content">
-                  <div class="attribute-value"><tm-htmlify [text]="att.attributeValue" /></div>
+                  <div class="attribute-value">
+                    <tm-htmlify [text]="att.attributeValue" />
+                    @if (showEmbeddedVideos() && att.displayType === 'video' && mediaVisible() && !(attributesCollapsed() && layer.template)) {
+                      <tm-feature-info-video [source]="att.attributeValue"
+                                             [featureKey]="feature.layer.id + ':' + feature.__fid"></tm-feature-info-video>
+                    }
+                  </div>
                   <div
                     class="filter-button-wrapper"
                     [class.filter-active]="getExactFilters$(feature.layer.id, att.key, att.attributeValue) | async"
@@ -67,6 +73,17 @@
           </div>
         }
       </div>
+      @if (canFollow()) {
+        <button mat-button
+                [attr.aria-pressed]="isFollowing()"
+                (click)="toggleFollowing.emit()">
+          @if (isFollowing()) {
+            <span i18n="@@core.feature-info.stop-following">Stop following feature</span>
+          } @else {
+            <span i18n="@@core.feature-info.follow-feature">Follow feature</span>
+          }
+        </button>
+      }
       <div class="buttons">
         <button mat-flat-button i18n="@@core.feature-info.previous" (click)="back()" color="primary" [disabled]="isPrevButtonDisabled()">Previous</button>
         <button mat-flat-button i18n="@@core.feature-info.next" (click)="next()" color="primary" [disabled]="isNextButtonDisabled()">Next</button>

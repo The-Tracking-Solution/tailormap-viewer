@@ -13,12 +13,15 @@ import { InfoConfigComponent } from './info-config/info-config.component';
 import { DrawingConfigComponent } from './drawing-config/drawing-config.component';
 import { SnappingComponentConfigComponent } from './snapping-config/snapping-component-config.component';
 import { MouseCoordinatesConfigComponent } from './mouse-coordinates-config/mouse-coordinates-config.component';
+import { CoordinatePickerConfigComponent } from './coordinate-picker-config/coordinate-picker-config.component';
+import { LayerAlertsConfigComponent } from './layer-alerts-config/layer-alerts-config.component';
 
 export function provideConfigurationComponents(): Array<Provider | EnvironmentProviders> {
   return [
     provideEnvironmentInitializer(() => {
       const configurationComponentService = inject(ConfigurationComponentRegistryService);
       /* eslint-disable max-len */
+      configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.LAYER_ALERTS, $localize `:@@admin-core.application.component-layer-alerts:Map alerts`, LayerAlertsConfigComponent);
       configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.TOC, $localize `:@@admin-core.application.component-table-of-contents:Table of contents`, BaseComponentConfigComponent);
       configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.LEGEND, $localize `:@@admin-core.application.component-legend:Legend`, BaseComponentConfigComponent);
       configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.DRAWING, $localize `:@@admin-core.application.component-drawing:Drawing`, DrawingConfigComponent);
@@ -29,7 +32,7 @@ export function provideConfigurationComponents(): Array<Provider | EnvironmentPr
       configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.EDIT, $localize `:@@admin-core.application.component-edit:Edit`, EditComponentConfigComponent);
       configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.MEASURE, $localize `:@@admin-core.application.component-measure-tools:Measure tools`, MeasureComponentConfigComponent);
       configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.MOUSE_COORDINATES, $localize `:@@admin-core.application.component-mouse-coordinates:Mouse coordinates`, MouseCoordinatesConfigComponent);
-      configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.COORDINATE_PICKER, $localize `:@@admin-core.application.component-coordinate-picker-tool:Coordinate picker tool`, BaseComponentConfigComponent);
+      configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.COORDINATE_PICKER, $localize `:@@admin-core.application.component-coordinate-picker-tool:Coordinate picker tool`, CoordinatePickerConfigComponent);
       configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.STREETVIEW, $localize `:@@admin-core.application.component-streetview-tool:Streetview tool`, BaseComponentConfigComponent);
       configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.SHARE_VIEWER, $localize `:@@admin-core.application.component-share-viewer:Share viewer`, BaseComponentConfigComponent);
       configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.COORDINATE_LINK_WINDOW, $localize `:@@admin-core.application.component-coordinate-link-window:Coordinate Link Window`, CoordinateLinkWindowComponentConfigComponent);
