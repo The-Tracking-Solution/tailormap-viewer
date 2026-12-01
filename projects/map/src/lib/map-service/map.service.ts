@@ -266,6 +266,14 @@ export class MapService {
     this.map.zoomOut();
   }
 
+  public setInitialPosition(center: number[], zoom: number) {
+    this.map.setInitialPosition(center, zoom);
+  }
+
+  public setInitialExtent(extent: number[]) {
+    this.map.setInitialExtent(extent);
+  }
+
   public zoomToInitialExtent() {
     this.map.zoomToInitialExtent();
   }
@@ -315,6 +323,11 @@ export class MapService {
     httpService: HttpClient,
   ): Observable<FeatureModel[] | ErrorResponseModel> {
     return this.map.getFeatureInfoForLayers$(layerId, coordinates, httpService);
+  }
+
+  /** Keep a point in the UI-visible map area, panning only when it enters the outer 20% margin. */
+  public panToPointIfOutsideViewport(wkt: string): void {
+    this.map.panToPointIfOutsideViewport(wkt);
   }
 
   public setPadding(padding: number[]) {

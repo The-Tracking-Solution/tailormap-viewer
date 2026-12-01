@@ -48,7 +48,8 @@ describe('MilkdownEditorComponent', () => {
     fixture.componentInstance.focus();
     expect(mocks.viewFocus).not.toHaveBeenCalled();
     mocks.resolveCreate();
-    await vi.waitFor(() => expect(mocks.viewFocus).toHaveBeenCalledTimes(1));
+    // The first lazy import of the editor features can exceed one second in the full suite.
+    await vi.waitFor(() => expect(mocks.viewFocus).toHaveBeenCalledTimes(1), { timeout: 5000 });
     fixture.componentInstance.focus();
     expect(mocks.viewFocus).toHaveBeenCalledTimes(2);
     const featureConfigs = mocks.crepeOptions[0]['featureConfigs'] as Record<string, unknown>;
