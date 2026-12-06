@@ -17,6 +17,7 @@ import sys
 import tempfile
 import time
 from urllib.request import urlopen
+from zipfile import ZipFile
 
 spec = importlib.util.spec_from_file_location("verify_lt3", Path(__file__).with_name("verify-lt3.py"))
 verify = importlib.util.module_from_spec(spec)
@@ -29,6 +30,7 @@ PROJECT = Path("/srv/tailormap-dev")
 CONTAINER = "tailormap-dev"
 OLD_IMAGE = "sha256:f3be426220f455468af15df91fe607ce0ee91485ba6f16529b62e48b100888e4"
 OLD_VIEWER = "ca468d9dcd93728efc3346b3191c319175cfb021"
+ANNOTATION_CLASS = 'jakarta/annotation/PostConstruct.class'
 BRANDING = ("apple-touch-icon.png", "favicon.ico", "favicon.svg", "icons/logo.svg",
             "manifest.webmanifest", "tts-branding-overrides.css")
 require = verify.require
@@ -94,6 +96,32 @@ def prepare_viewer(build, old, destination):
         item.chmod(0o755 if item.is_dir() else 0o644)
 
 
+def runtime_dependencies(build):
+    repo = (build / "m2/repository").resolve()
+    entries = (build / "api/target/runtime-classpath.txt").read_text().strip().split(":")
+    resolved = []
+    annotation_jars = []
+    for item in entries:
+        path = Path(item)
+        require(path.is_relative_to("/root/.m2/repository") and path.suffix == ".jar", "Onverwacht Maven-classpath")
+        source = (repo / path.relative_to("/root/.m2/repository")).resolve()
+        require(source.is_relative_to(repo) and source.is_file(), f"Maven-dependency ontbreekt: {path.name}")
+        resolved.append(source)
+        if path.name.startswith("jakarta.annotation-api-"):
+            annotation_jars.append(source)
+    if not annotation_jars:
+        # The API POM declares this dependency as provided, but the standalone Tomcat runtime needs it.
+        annotation_repo = repo / "jakarta/annotation/jakarta.annotation-api"
+        annotation_jars = sorted(path for path in annotation_repo.glob("*/*.jar")
+                                 if path.name == f"jakarta.annotation-api-{path.parent.name}.jar")
+        require(len(annotation_jars) == 1, "Verwacht één Jakarta Annotation API JAR in de eigen Maven-buildcache")
+        resolved.extend(annotation_jars)
+    require(len(annotation_jars) == 1, "Dubbele Jakarta Annotation API JARs in de runtime")
+    with ZipFile(annotation_jars[0]) as jar:
+        require(ANNOTATION_CLASS in jar.namelist(), "Jakarta Annotation API bevat geen PostConstruct")
+    return resolved
+
+
 def build_image(build, meta, backup, token):
     context = backup / "image"
     deps = context / "lib"
@@ -101,13 +129,8 @@ def build_image(build, meta, backup, token):
     target = build / "api/target"
     shutil.copy2(target / "tailormap-api.jar", context / "api.jar")
     classpath = ["/app/api.jar"]
-    for index, item in enumerate((target / "runtime-classpath.txt").read_text().strip().split(":")):
-        path = Path(item)
-        require(path.is_relative_to("/root/.m2/repository") and path.suffix == ".jar", "Onverwacht Maven-classpath")
-        repo = (build / "m2/repository").resolve()
-        source = (repo / path.relative_to("/root/.m2/repository")).resolve()
-        require(source.is_relative_to(repo) and source.is_file(), f"Maven-dependency ontbreekt: {path.name}")
-        name = f"{index:04d}-{path.name}"
+    for index, source in enumerate(runtime_dependencies(build)):
+        name = f"{index:04d}-{source.name}"
         shutil.copy2(source, deps / name)
         classpath.append("/app/lib/" + name)
     base = f"local/tts-lt3-runtime-base:1294-{token}"
@@ -203,7 +226,7 @@ def rollback(state_file):
     print("DEV_ROLLED_BACK", state_file, flush=True)
 
 
-def activate(registration):
+def activate(registration, image_proof=None):
     proof = json.loads(registration.read_text())
     build_file = Path(proof["build"])
     require(registration.parent.parent == build_file.parent and registration.name == "verified.json"
@@ -250,7 +273,18 @@ def activate(registration):
     candidate = CANDIDATES / f"tts-dev-12.9.4-{token}"
     print(f"DEV draait nog. Artefacten verpakken en herstelbasis maken in {backup}", flush=True)
     prepare_viewer(build_file.parent, old, candidate)
-    image = build_image(build_file.parent, meta, backup, token)
+    if image_proof:
+        require(image_proof.name == "image-proof.json" and image_proof.is_relative_to(BACKUPS)
+                and image_proof.parent.name.startswith("tts-1294-dev-probe-"), "Onbekend imageproefrapport")
+        tested = json.loads(image_proof.read_text())
+        require(tested.get("state") == "PROBE_API_OK" and tested.get("build") == str(build_file),
+                "Image hoort niet bij de geverifieerde build")
+        image = tested["image"]
+        require(re.fullmatch(r"sha256:[0-9a-f]{64}", image)
+                and capture(["docker", "image", "inspect", "--format", "{{.Id}}", image]) == image,
+                "Geteste image ontbreekt")
+    else:
+        image = build_image(build_file.parent, meta, backup, token)
     (backup / "original-compose.json").write_text(json.dumps(config, indent=2) + "\n")
     pin = backup / "pinned-image.json"
     pin.write_text(json.dumps({"services": {"tailormap": {"image": image}}}) + "\n")
@@ -290,6 +324,13 @@ def activate(registration):
         save_state(state_file, state)
         print(f"DEV_12_9_4_ACTIVE {state_file}", flush=True)
     except BaseException:
+        with (backup / "java-before-rollback.log").open("wb") as stream:
+            try:
+                if inspect(CONTAINER)["Image"] == image:
+                    subprocess.run(["docker", "logs", "--timestamps", CONTAINER],
+                                   stdout=stream, stderr=subprocess.STDOUT, timeout=8)
+            except (OSError, ValueError, subprocess.SubprocessError):
+                pass
         print(f"Activering mislukt. Herstel van de vorige DEV-runtime: {backup}", file=sys.stderr, flush=True)
         rollback(state_file)
         raise
@@ -300,6 +341,7 @@ def main():
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--activate", type=Path)
     action.add_argument("--rollback", type=Path)
+    parser.add_argument("--image-proof", type=Path)
     args = parser.parse_args()
     os.umask(0o077)
     require(os.geteuid() == 0 and PROJECT.is_dir() and Path("/srv/tailormap-staging").is_dir(), "Uitvoeren als root op LT3")
@@ -309,7 +351,7 @@ def main():
         for lock in (release_lock, refresh_lock):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if args.activate:
-            activate(args.activate.resolve())
+            activate(args.activate.resolve(), args.image_proof.resolve() if args.image_proof else None)
         else:
             rollback(args.rollback.resolve())
 

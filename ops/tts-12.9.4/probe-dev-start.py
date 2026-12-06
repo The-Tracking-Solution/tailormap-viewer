@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Start the failed candidate image on an isolated DEV database copy and retain its logs."""
 from contextlib import contextmanager
+import argparse
 import fcntl
 import importlib.util
 import json
@@ -16,6 +17,10 @@ import time
 spec = importlib.util.spec_from_file_location("verify_lt3", Path(__file__).with_name("verify-lt3.py"))
 verify = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(verify)
+
+spec = importlib.util.spec_from_file_location("activate_dev", Path(__file__).with_name("activate-dev.py"))
+activation = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(activation)
 
 BACKUP = Path("/var/backups/tailormap/dev/tts-12.9.4-kcy6x6o3")
 STATIC_ROOT = Path("/var/tailormap/candidates")
@@ -67,6 +72,9 @@ def wait_for_api(name):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repair-image", action="store_true")
+    args = parser.parse_args()
     os.umask(0o077)
     require(os.geteuid() == 0, "Uitvoeren als root op LT3")
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
@@ -105,6 +113,9 @@ def main():
             for path in [subdir, *[p for p in subdir.parents if p.is_relative_to(logs)]]:
                 os.chown(path, 1002, 1001)
     print(f"Opstartproef: {work}", flush=True)
+    build_file = Path(record["build"])
+    if args.repair_image:
+        image = activation.build_image(build_file.parent, verify.read_build(build_file), work, token)
     with Path("/run/lock/tailormap-lt3-refresh.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         with verify.temporary_database("dev") as database:
@@ -135,6 +146,9 @@ def main():
             finally:
                 credentials.unlink(missing_ok=True)
     label = "PROBE_API_OK" if ok else "PROBE_API_FAILED"
+    if ok and args.repair_image:
+        (work / "image-proof.json").write_text(json.dumps({"state": label, "image": image,
+                                                           "build": str(build_file)}, indent=2) + "\n")
     print(f"{label} {work}", flush=True)
     if not ok:
         pattern = re.compile(r"APPLICATION FAILED TO START|Application run failed|Caused by:|Permission denied|Could not find or load main class|NoClassDefFoundError|UnsupportedClassVersionError|Address already in use|Description:|Action:", re.I)
@@ -147,6 +161,6 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         print(f"STOP: {error}", file=sys.stderr)
         sys.exit(1)
