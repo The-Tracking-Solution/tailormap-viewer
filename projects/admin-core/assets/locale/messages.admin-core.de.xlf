@@ -2886,6 +2886,94 @@
         <source>Inherit (<x id="INTERPOLATION" equiv-text="{{ getCatalogDisplayLabel(att.name) }}"/>)</source>
         <target>Übernehmen (<x id="INTERPOLATION" equiv-text="{{ getCatalogDisplayLabel(att.name) }}"/>)</target>
       </trans-unit>
+      <trans-unit id="admin-core.application.component-layer-alerts" datatype="html">
+        <source>Map alerts</source>
+        <target>Kartenmeldungen</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.apply" datatype="html">
+        <source>Apply rule</source>
+        <target>Regel anwenden</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.from" datatype="html">
+        <source>Previous value</source>
+        <target>Vorheriger Wert</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.help" datatype="html">
+        <source>Use the field names and values returned by the feature source.</source>
+        <target>Verwenden Sie die Feldnamen und Werte aus der Objektquelle.</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.id-attribute" datatype="html">
+        <source>Object ID attribute</source>
+        <target>Objekt-ID-Attribut</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.label-attribute" datatype="html">
+        <source>Label attribute (optional)</source>
+        <target>Beschriftungsattribut (optional)</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.layer" datatype="html">
+        <source>Application layer</source>
+        <target>Anwendungsebene</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.save" datatype="html">
+        <source>Save the application to publish the rule.</source>
+        <target>Speichern Sie die Anwendung, um die Regel zu veröffentlichen.</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.status-attribute" datatype="html">
+        <source>Status attribute</source>
+        <target>Statusattribut</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.to" datatype="html">
+        <source>New value</source>
+        <target>Neuer Wert</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.mode" datatype="html">
+        <source>When to notify</source>
+        <target>Wann benachrichtigen</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.any-change" datatype="html">
+        <source>Every change</source>
+        <target>Jede Änderung</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.transition" datatype="html">
+        <source>Specific transition</source>
+        <target>Bestimmter Übergang</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.new-object" datatype="html">
+        <source>New object</source>
+        <target>Neues Objekt</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.buffer" datatype="html">
+        <source>Distance outside the map (km)</source>
+        <target>Abstand außerhalb der Karte (km)</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.rule-number" datatype="html">
+        <source>Rule <x id="INTERPOLATION" equiv-text="{{ index + 1 }}"/></source>
+        <target>Regel <x id="INTERPOLATION" equiv-text="{{ index + 1 }}"/></target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.rule-enabled" datatype="html">
+        <source>Rule enabled</source>
+        <target>Regel aktiviert</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.remove-rule" datatype="html">
+        <source>Remove rule</source>
+        <target>Regel entfernen</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.rule-name" datatype="html">
+        <source>Rule name (optional)</source>
+        <target>Regelname (optional)</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.add-rule" datatype="html">
+        <source>Add rule</source>
+        <target>Regel hinzufügen</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.apply-rules" datatype="html">
+        <source>Apply rules</source>
+        <target>Regeln übernehmen</target>
+      </trans-unit>
+      <trans-unit id="admin-core.layer-alerts.save-rules" datatype="html">
+        <source>Save the application to publish the rules.</source>
+        <target>Speichern Sie die Anwendung, um die Regeln zu veröffentlichen.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
