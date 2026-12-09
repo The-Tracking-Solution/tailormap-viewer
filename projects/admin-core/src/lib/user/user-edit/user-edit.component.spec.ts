@@ -1,6 +1,18 @@
 import { describe, test, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/angular';
 import { UserEditComponent } from './user-edit.component';
+import { Component, Input } from '@angular/core';
+import { UserModel } from '@tailormap-admin/admin-api';
+import { UserStartPositionComponent } from '../user-start-position/user-start-position.component';
+
+@Component({
+  selector: 'tm-admin-user-start-position',
+  template: '',
+})
+class MockUserStartPositionComponent {
+  @Input() public user: UserModel | null = null;
+}
+
 import { of } from 'rxjs';
 import { getUser } from '@tailormap-admin/admin-api';
 import { UserService } from '../services/user.service';
@@ -28,6 +40,9 @@ const setup = async (hasUser?: boolean) => {
   };
   await render(UserEditComponent, {
     imports: [],
+    componentImports: [
+      [UserStartPositionComponent, MockUserStartPositionComponent],
+    ],
     providers: [
       provideLuxonDateAdapter(),
       { provide: ActivatedRoute, useValue: activeRoute },
