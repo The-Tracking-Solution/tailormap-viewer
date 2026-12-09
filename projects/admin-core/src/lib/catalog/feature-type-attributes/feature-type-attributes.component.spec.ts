@@ -54,5 +54,55 @@ describe('FeatureTypeAttributesComponent', () => {
       { attribute: 'datum', checked: false },
     ]);
   });
+});
 
+const videoAttributes = [
+  { id: 'camera', name: 'camera', type: AttributeType.STRING },
+  { id: 'count', name: 'count', type: AttributeType.INTEGER },
+];
+
+describe('attribute video presentation settings', () => {
+  test('allows video for read-only string videoAttributes in the catalog', async () => {
+    const changed = vi.fn();
+    const { fixture } = await render(FeatureTypeAttributesComponent, {
+      inputs: { attributes: videoAttributes, showFullSettings: true, writable: false, featureTypeSettings: {} },
+      on: { attributeDisplayChanged: changed },
+      providers: [
+        {
+          provide: TailormapAdminApiV1Service,
+          useValue: {
+            getServerConfig$: () => of({ multipart: { maxFileSize: 0 } }),
+          },
+        },
+      ],
+    });
+    expect(screen.queryByRole('combobox', { name: 'count' })).toBeNull();
+    await userEvent.click(await screen.findByRole('combobox', { name: 'camera' }));
+    await userEvent.click(await screen.findByRole('option', { name: 'Video' }));
+    fixture.detectChanges();
+    expect(changed).toHaveBeenCalledWith({ attribute: 'camera', displayType: 'video' });
+  });
+
+  test('shows inherited catalog presentation and offers an explicit text override', async () => {
+    const changed = vi.fn();
+    await render(FeatureTypeAttributesComponent, {
+      inputs: {
+        attributes: videoAttributes, showFullSettings: false, featureTypeSettings: {},
+        catalogFeatureTypeSettings: { attributeSettings: { camera: { displayType: 'video' } } },
+      },
+      on: { attributeDisplayChanged: changed },
+      providers: [
+        {
+          provide: TailormapAdminApiV1Service,
+          useValue: {
+            getServerConfig$: () => of({ multipart: { maxFileSize: 0 } }),
+          },
+        },
+      ],
+    });
+    await userEvent.click(await screen.findByRole('combobox', { name: 'camera' }));
+    expect(await screen.findByRole('option', { name: 'Inherit (Video)' })).toBeInTheDocument();
+    await userEvent.click(await screen.findByRole('option', { name: 'Text / link' }));
+    expect(changed).toHaveBeenCalledWith({ attribute: 'camera', displayType: 'text' });
+  });
 });
