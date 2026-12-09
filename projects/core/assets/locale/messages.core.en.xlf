@@ -1373,6 +1373,57 @@
         <source>Fetch status does not confirm the age of the source data</source>
         <target>Fetch status does not confirm the age of the source data</target>
       </trans-unit>
+      <trans-unit id="core.feature-info.open-youtube" datatype="html">
+        <source>Open in YouTube</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.play-video" datatype="html">
+        <source>Play video</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.stop-video" datatype="html">
+        <source>Stop video</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.video-fallback" datatype="html">
+        <source>If playback is unavailable, open the video in YouTube.</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.video-title" datatype="html">
+        <source>YouTube video</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.player-title" datatype="html">
+        <source>Video player</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.open-netcamviewer" datatype="html">
+        <source>Open in NetcamViewer</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.video-provider-fallback" datatype="html">
+        <source>If playback is unavailable, open the video at its source.</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.open-ipcamlive" datatype="html">
+        <source>Open in IPCamLive</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.open-rtspme" datatype="html">
+        <source>Open in rtsp.me</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.open-streampartner" datatype="html">
+        <source>Open in StreamPartner</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.open-video-source" datatype="html">
+        <source>Open video source</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.hls-video-label" datatype="html">
+        <source>Live video</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.hls-loading" datatype="html">
+        <source>Loading live video…</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.hls-paused" datatype="html">
+        <source>Press Play in the video controls to continue.</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.hls-unsupported" datatype="html">
+        <source>This browser cannot play this stream. Open the video source.</source>
+      </trans-unit>
+      <trans-unit id="core.feature-info.hls-error" datatype="html">
+        <source>The stream could not be played. Stop and try again, or open the video source.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

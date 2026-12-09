@@ -1742,6 +1742,10 @@
         <source>Show button to edit the feature</source>
         <target>Schaltfläche zum Bearbeiten des Objekts anzeigen</target>
       </trans-unit>
+      <trans-unit id="admin-core.components.feature-info.show-embedded-videos" datatype="html">
+        <source>Show a video player for YouTube links in attributes</source>
+        <target>Videoplayer für YouTube-Links in Attributen anzeigen</target>
+      </trans-unit>
       <trans-unit id="admin-core.components.geolocation-no-timeout" datatype="html">
         <source>Show location on the map until the button is toggled off.</source>
         <target>Standort auf der Karte anzeigen, bis die Schaltfläche deaktiviert wird.</target>
