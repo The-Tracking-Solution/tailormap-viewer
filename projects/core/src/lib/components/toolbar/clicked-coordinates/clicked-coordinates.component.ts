@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject, signal, input, DestroyRef } from '@angular/core';
 import { combineLatest, filter, map, of, Subject, switchMap, take, takeUntil, tap } from 'rxjs';
-import { CoordinateHelper, MapClickEvent, MapClickToolConfigModel, MapClickToolModel, MapService, ToolTypeEnum } from '@tailormap-viewer/map';
+import { CoordinateHelper, ProjectionsHelper, MapClickEvent, MapClickToolConfigModel, MapClickToolModel, MapService, ToolTypeEnum } from '@tailormap-viewer/map';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { Store } from '@ngrx/store';
 import { FormControl, FormGroup, ValidationErrors, ReactiveFormsModule } from '@angular/forms';
@@ -249,7 +249,7 @@ export class ClickedCoordinatesComponent implements OnInit, OnDestroy {
       const targetProjection = this.getTargetProjection();
       const targetCoordinates = targetProjection === this.mapCrs
         ? mapClick.mapCoordinates
-        : CoordinateHelper.projectCoordinates(mapClick.mapCoordinates, this.mapCrs, targetProjection);
+        : ProjectionsHelper.projectCoordinates(mapClick.mapCoordinates, this.mapCrs, targetProjection);
       const formatted = CoordinateHelper.formatCoordinates(targetCoordinates, targetProjection, this.getFormat());
       this.coordinatesForm.patchValue({ x: formatted[0], y: formatted[1] });
     } catch {
@@ -275,7 +275,7 @@ export class ClickedCoordinatesComponent implements OnInit, OnDestroy {
     try {
       return targetProjection === this.mapCrs
         ? targetCoordinates
-        : CoordinateHelper.projectCoordinates(targetCoordinates, targetProjection, this.mapCrs);
+        : ProjectionsHelper.projectCoordinates(targetCoordinates, targetProjection, this.mapCrs);
     } catch {
       return null;
     }
