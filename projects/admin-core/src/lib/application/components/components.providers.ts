@@ -16,6 +16,7 @@ import { SnappingComponentConfigComponent } from './snapping-config/snapping-com
 import { MouseCoordinatesConfigComponent } from './mouse-coordinates-config/mouse-coordinates-config.component';
 
 import { LayerAlertsConfigComponent } from './layer-alerts-config/layer-alerts-config.component';
+import { CoordinatePickerConfigComponent } from './coordinate-picker-config/coordinate-picker-config.component';
 
 function registerConfigurationComponents() {
   const configurationComponentService = inject(ConfigurationComponentRegistryService);
@@ -31,7 +32,7 @@ function registerConfigurationComponents() {
   configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.EDIT, $localize `:@@admin-core.application.component-edit:Edit`, EditComponentConfigComponent);
   configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.MEASURE, $localize `:@@admin-core.application.component-measure-tools:Measure tools`, MeasureComponentConfigComponent);
   configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.MOUSE_COORDINATES, $localize `:@@admin-core.application.component-mouse-coordinates:Mouse coordinates`, MouseCoordinatesConfigComponent);
-  configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.COORDINATE_PICKER, $localize `:@@admin-core.application.component-coordinate-picker-tool:Coordinate picker tool`, BaseComponentConfigComponent);
+  configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.COORDINATE_PICKER, $localize `:@@admin-core.application.component-coordinate-picker-tool:Coordinate picker tool`, CoordinatePickerConfigComponent);
   configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.STREETVIEW, $localize `:@@admin-core.application.component-streetview-tool:Streetview tool`, BaseComponentConfigComponent);
   configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.SHARE_VIEWER, $localize `:@@admin-core.application.component-share-viewer:Share viewer`, BaseComponentConfigComponent);
   configurationComponentService.registerConfigurationComponents(BaseComponentTypeEnum.COORDINATE_LINK_WINDOW, $localize `:@@admin-core.application.component-coordinate-link-window:Coordinate Link Window`, CoordinateLinkWindowComponentConfigComponent);

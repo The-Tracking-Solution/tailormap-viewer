@@ -1931,6 +1931,14 @@
         <source>Could not update personal start position</source>
         <target>Persönliche Startposition konnte nicht aktualisiert werden</target>
       </trans-unit>
+      <trans-unit id="core.toolbar.coordinate-picker-latitude" datatype="html">
+        <source>Latitude</source>
+        <target>Breitengrad</target>
+      </trans-unit>
+      <trans-unit id="core.toolbar.coordinate-picker-longitude" datatype="html">
+        <source>Longitude</source>
+        <target>Längengrad</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -1469,6 +1469,12 @@
         <source>Could not update personal start position</source>
         <target>Could not update personal start position</target>
       </trans-unit>
+      <trans-unit id="core.toolbar.coordinate-picker-latitude" datatype="html">
+        <source>Latitude</source>
+      </trans-unit>
+      <trans-unit id="core.toolbar.coordinate-picker-longitude" datatype="html">
+        <source>Longitude</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
