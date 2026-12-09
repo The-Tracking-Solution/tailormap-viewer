@@ -12,7 +12,10 @@ import { Store } from '@ngrx/store';
 import { provideHttpClient } from '@angular/common/http';
 
 const setup = async (wfsUrl?: string) => {
-  const featureSourceService = { updateFeatureSource$: vi.fn(() => of({})) };
+  const featureSourceService = {
+    updateFeatureSource$: vi.fn(() => of({})),
+    updateFeatureType$: vi.fn(() => of({})),
+  };
   const featureTypeModel: FeatureTypeModel = {
     attributes: [],
     defaultGeometryAttribute: null,
@@ -44,7 +47,7 @@ const setup = async (wfsUrl?: string) => {
   const mockStore = createMockStore({
     initialState: { [catalogStateKey]: { ...initialCatalogState, featureSources, draftFeatureSource } },
   });
-  await render(FeatureTypeFormComponent, {
+  const { fixture } = await render(FeatureTypeFormComponent, {
     imports: [],
     inputs: {
       featureType: featureTypeModel,
@@ -55,7 +58,7 @@ const setup = async (wfsUrl?: string) => {
       provideHttpClient(),
     ],
   });
-  return { featureSourceService, featureTypeModel };
+  return { fixture, featureSourceService, featureTypeModel };
 };
 
 describe('FeatureTypeFormComponent', () => {
@@ -74,6 +77,20 @@ describe('FeatureTypeFormComponent', () => {
     await setup('https://example.com/wfs?service=WFS&VERSION=2.0.0');
     expect(await screen.findByText(/not editable because editing is only supported for JDBC/)).toBeInTheDocument();
     expect(screen.queryByText(/Only WFS version 2\.0\.0 is supported/)).not.toBeInTheDocument();
+  });
+
+
+  test('saves presentation and aliases together without losing other catalog settings', async () => {
+    const { fixture, featureTypeModel, featureSourceService } = await setup();
+    featureTypeModel.settings.attributeSettings = { camera: { title: 'Original', displayType: 'video' } };
+    const component = fixture.componentInstance;
+    component.attributeDisplayChanged(featureTypeModel.settings, { attribute: 'camera', displayType: 'text' });
+    component.aliasesChanged(featureTypeModel.settings, [{ attribute: 'camera', alias: 'Renamed' }]);
+    component.save(featureTypeModel);
+    expect(featureSourceService.updateFeatureType$).toHaveBeenLastCalledWith('1_ft_1', expect.objectContaining({
+      settings: expect.objectContaining({ attributeSettings: { camera: { title: 'Renamed', displayType: 'text' } } }),
+    }));
+    expect(featureTypeModel.settings.attributeSettings['camera']).toEqual({ title: 'Original', displayType: 'video' });
   });
 
 });
