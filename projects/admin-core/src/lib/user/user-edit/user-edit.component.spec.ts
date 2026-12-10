@@ -3,7 +3,10 @@ import { render, screen } from '@testing-library/angular';
 import { UserEditComponent } from './user-edit.component';
 import { Component, Input } from '@angular/core';
 import { UserModel } from '@tailormap-admin/admin-api';
-import { UserStartPositionComponent } from '../user-start-position/user-start-position.component';
+import { AsyncPipe } from '@angular/common';
+import { MatButton } from '@angular/material/button';
+import { UserFormComponent } from '../user-form/user-form.component';
+import { SaveButtonComponent } from '../../shared/components/save-button/save-button.component';
 
 @Component({
   selector: 'tm-admin-user-start-position',
@@ -17,7 +20,7 @@ import { of } from 'rxjs';
 import { getUser } from '@tailormap-admin/admin-api';
 import { UserService } from '../services/user.service';
 import { GroupService } from '../services/group.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import userEvent from '@testing-library/user-event';
 import { TestSaveHelper } from '../../test-helpers/test-save.helper';
 import { provideLuxonDateAdapter } from '@angular/material-luxon-adapter';
@@ -41,7 +44,12 @@ const setup = async (hasUser?: boolean) => {
   await render(UserEditComponent, {
     imports: [],
     componentImports: [
-      [UserStartPositionComponent, MockUserStartPositionComponent],
+      UserFormComponent,
+      MockUserStartPositionComponent,
+      SaveButtonComponent,
+      MatButton,
+      RouterLink,
+      AsyncPipe,
     ],
     providers: [
       provideLuxonDateAdapter(),
