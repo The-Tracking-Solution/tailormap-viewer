@@ -9,4 +9,5 @@ export interface FeatureTypeSettingsModel {
   editableAttributes?: string[];
   attributeSettings?: Record<string, AttributeSettingsModel>;
   attachmentAttributes?: AttachmentAttributeModel[];
+  primaryKeyAttribute?: string | null;
 }

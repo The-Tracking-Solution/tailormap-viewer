@@ -1090,6 +1090,18 @@
         <source>This feature type does not have a primary key.</source>
         <target>Dieser Feature-Typ hat keinen Primärschlüssel.</target>
       </trans-unit>
+      <trans-unit id="admin-core.catalog.feature-type-primary-key-attribute" datatype="html">
+        <source>Primary key attribute</source>
+        <target>Primärschlüsselattribut</target>
+      </trans-unit>
+      <trans-unit id="admin-core.catalog.feature-type-primary-key-attribute-hint" datatype="html">
+        <source>Used when the database has no primary key, for example for a view. The values must be unique and must not change. Refresh the feature source after saving.</source>
+        <target>Wird verwendet, wenn die Datenbank keinen Primärschlüssel hat, zum Beispiel bei einer View. Die Werte müssen eindeutig sein und dürfen sich nicht ändern. Aktualisieren Sie die Feature-Quelle nach dem Speichern.</target>
+      </trans-unit>
+      <trans-unit id="admin-core.catalog.feature-type-primary-key-attribute-none" datatype="html">
+        <source>None</source>
+        <target>Keine</target>
+      </trans-unit>
       <trans-unit id="admin-core.catalog.feature-type-not-editable-warning-not-jdbc" datatype="html">
         <source>This feature type is not editable because editing is only supported for JDBC feature sources.</source>
         <target>Dieser Feature-Typ ist nicht bearbeitbar, da die Bearbeitung nur für JDBC-Feature-Quellen unterstützt wird.</target>

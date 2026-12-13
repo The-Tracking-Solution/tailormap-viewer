@@ -8,7 +8,7 @@ import {
 import { ExtendedFeatureSourceModel } from '../models/extended-feature-source.model';
 import { Store } from '@ngrx/store';
 import { selectDraftFeatureSource, selectFeatureSourceByFeatureTypeOriginalId } from '../state/catalog.selectors';
-import { AttributeDisplayType, AttachmentAttributeModel } from '@tailormap-viewer/api';
+import { AttributeDisplayType, AttachmentAttributeModel, AttributeTypeHelper } from '@tailormap-viewer/api';
 import { MatDialogTitle, MatDialogContent, MatDialogActions } from '@angular/material/dialog';
 import { NgTemplateOutlet, AsyncPipe } from '@angular/common';
 import { FeatureTypeTemplateComponent } from '../feature-type-template/feature-type-template.component';
@@ -18,6 +18,8 @@ import { SaveButtonComponent } from '../../shared/components/save-button/save-bu
 import { MatButton } from '@angular/material/button';
 import { ErrorMessageComponent, InfoMessageComponent } from '@tailormap-viewer/shared';
 import { WfsVersionHelper } from '../helpers/wfs-version.helper';
+import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
+import { MatOption, MatSelect } from '@angular/material/select';
 
 @Component({
     selector: 'tm-admin-feature-type-form',
@@ -37,6 +39,11 @@ import { WfsVersionHelper } from '../helpers/wfs-version.helper';
         MatDialogActions,
         MatButton,
         AsyncPipe,
+        MatFormField,
+        MatLabel,
+        MatSelect,
+        MatOption,
+        MatHint,
     ],
 })
 export class FeatureTypeFormComponent {
@@ -76,6 +83,8 @@ export class FeatureTypeFormComponent {
 
   public unsupportedWfsVersion$: Observable<boolean> = of(false);
 
+  public primaryKeyCandidates: string[] = [];
+
   public initFeatureTypeSettings(featureType: FeatureTypeModel | null) {
     if (featureType) {
       this.updatedFeatureTypeSubject.next(null);
@@ -84,6 +93,9 @@ export class FeatureTypeFormComponent {
       .pipe(map((updatedFeatureType): FeatureTypeSettingsModel => {
         return { ...(featureType?.settings || {}), ...(updatedFeatureType?.settings || {}) };
       }));
+    this.primaryKeyCandidates = (featureType?.attributes || [])
+      .filter(attribute => !AttributeTypeHelper.isGeometryType(attribute.type))
+      .map(attribute => attribute.name);
     this.featureSource$ = featureType
       ? this.store$.select(selectFeatureSourceByFeatureTypeOriginalId(featureType.id))
       : of(undefined);
@@ -112,6 +124,9 @@ export class FeatureTypeFormComponent {
         attachmentAttributes: currentUpdatedValue?.settings?.attachmentAttributes || featureType.settings.attachmentAttributes || [],
         attributeOrder: currentUpdatedValue?.settings?.attributeOrder || featureType.settings.attributeOrder || [],
         template: currentUpdatedValue?.settings?.template || featureType.settings.template || undefined,
+        primaryKeyAttribute: currentUpdatedValue?.settings && 'primaryKeyAttribute' in currentUpdatedValue.settings
+          ? currentUpdatedValue.settings.primaryKeyAttribute
+          : featureType.settings.primaryKeyAttribute,
       },
     };
     this.savingSubject.next(true);
@@ -200,6 +215,10 @@ export class FeatureTypeFormComponent {
       settings: { ...settings, [type]: value },
     });
     this.saveEnabled = true;
+  }
+
+  public primaryKeyAttributeChanged(primaryKeyAttribute: string | null) {
+    this.updateSettings('primaryKeyAttribute', primaryKeyAttribute);
   }
 
   public templateUpdated($event: FeatureTypeTemplateModel) {

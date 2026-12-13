@@ -10,14 +10,19 @@ import { ExtendedFeatureSourceModel } from '../models/extended-feature-source.mo
 import { CatalogExtendedTypeEnum } from '../models/catalog-extended.model';
 import { Store } from '@ngrx/store';
 import { provideHttpClient } from '@angular/common/http';
+import { AttributeType } from '@tailormap-viewer/api';
+import userEvent from '@testing-library/user-event';
 
-const setup = async (wfsUrl?: string) => {
+const setup = async (wfsUrl?: string, jdbc = false) => {
   const featureSourceService = {
     updateFeatureSource$: vi.fn(() => of({})),
     updateFeatureType$: vi.fn(() => of({})),
   };
   const featureTypeModel: FeatureTypeModel = {
-    attributes: [],
+    attributes: [
+      { id: 'id', name: 'id', type: AttributeType.STRING },
+      { id: 'geom', name: 'geom', type: AttributeType.GEOMETRY },
+    ],
     defaultGeometryAttribute: null,
     primaryKeyAttribute: null,
     settings: {
@@ -27,11 +32,11 @@ const setup = async (wfsUrl?: string) => {
     name: 'ft_1',
     title: 'some table',
   };
-  const featureSources: ExtendedFeatureSourceModel[] = wfsUrl ? [{
+  const featureSources: ExtendedFeatureSourceModel[] = wfsUrl || jdbc ? [{
     id: '1',
     type: CatalogExtendedTypeEnum.FEATURE_SOURCE_TYPE,
-    title: 'Some WFS',
-    protocol: FeatureSourceProtocolEnum.WFS,
+    title: jdbc ? 'Some database' : 'Some WFS',
+    protocol: jdbc ? FeatureSourceProtocolEnum.JDBC : FeatureSourceProtocolEnum.WFS,
     catalogNodeId: 'node-1',
     featureTypesIds: ['1_ft_1'],
     featureTypeOriginalIds: ['1_ft_1'],
@@ -91,6 +96,14 @@ describe('FeatureTypeFormComponent', () => {
       settings: expect.objectContaining({ attributeSettings: { camera: { title: 'Renamed', displayType: 'text' } } }),
     }));
     expect(featureTypeModel.settings.attributeSettings['camera']).toEqual({ title: 'Original', displayType: 'video' });
+  });
+
+  test('should offer a primary key attribute for a JDBC feature type without primary key', async () => {
+    await setup(undefined, true);
+    expect(await screen.findByText('This feature type does not have a primary key.')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('combobox', { name: 'Primary key attribute' }));
+    expect(await screen.findByRole('option', { name: 'id' })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'geom' })).not.toBeInTheDocument();
   });
 
 });
