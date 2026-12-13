@@ -36,3 +36,8 @@ h3 {
 .mat-mdc-option.municipality-option ::ng-deep span {
   line-height: 20px;
 }
+
+.search-result-max-zoom {
+  margin: 0 0 16px 8px;
+  width: 350px;
+}

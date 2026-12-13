@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, Input, inject } from '@angular/core';
 import { BaseComponentTypeEnum, CadastralMunicipalityModel, SimpleSearchConfigModel } from '@tailormap-viewer/api';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ComponentConfigurationService } from '../../services/component-configuration.service';
 import { ConfigurationComponentModel } from '../configuration-component.model';
-import { BehaviorSubject, combineLatest, filter, Observable, startWith } from 'rxjs';
+import { BehaviorSubject, combineLatest, debounceTime, filter, Observable, startWith } from 'rxjs';
 import { isMunicipalityModel, MunicipalityModel } from '../../../helpers/municipality.model';
 import { loadCadastralMunicipalityList, loadMunicipalityList } from '../../../helpers/municipality-list.loader';
 import { map } from 'rxjs/operators';
@@ -12,7 +12,7 @@ import { BaseComponentConfigComponent } from '../base-component-config/base-comp
 import { MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelTitle } from '@angular/material/expansion';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatError, MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatAutocompleteTrigger, MatAutocomplete } from '@angular/material/autocomplete';
 import { MatOption } from '@angular/material/select';
@@ -33,6 +33,8 @@ import { MatSlideToggle } from '@angular/material/slide-toggle';
         MatIcon,
         MatFormField,
         MatLabel,
+        MatHint,
+        MatError,
         MatInput,
         ReactiveFormsModule,
         MatAutocompleteTrigger,
@@ -58,6 +60,7 @@ export class SimpleSearchComponentConfigComponent implements ConfigurationCompon
     this.municipalitiesSubject.next(config?.municipalities || []);
     this.cadastralMunicipalitiesSubject.next(config?.cadastralMunicipalities || []);
     this.searchCadastralParcelsControl.patchValue(config?.searchCadastralParcels ?? false, { emitEvent: false });
+    this.searchResultMaxZoomControl.patchValue(config?.searchResultMaxZoom ?? null, { emitEvent: false });
   }
   public get config() {
     return this._config;
@@ -73,6 +76,14 @@ export class SimpleSearchComponentConfigComponent implements ConfigurationCompon
   public filteredMunicipalityOptions$: Observable<MunicipalityModel[]>;
 
   public searchCadastralParcelsControl = new FormControl<boolean>(false, { nonNullable: true });
+
+  public static readonly MAX_ZOOM_LEVEL = 30;
+  public readonly maxZoomLevel = SimpleSearchComponentConfigComponent.MAX_ZOOM_LEVEL;
+  public searchResultMaxZoomControl = new FormControl<number | null>(null, [
+    Validators.min(0),
+    Validators.max(SimpleSearchComponentConfigComponent.MAX_ZOOM_LEVEL),
+    Validators.pattern(/^\d+$/),
+  ]);
 
   private cadastralMunicipalitiesSubject = new BehaviorSubject<CadastralMunicipalityModel[]>([]);
   private allCadastralMunicipalitiesSubject = new BehaviorSubject<CadastralMunicipalityModel[]>([]);
@@ -116,6 +127,18 @@ export class SimpleSearchComponentConfigComponent implements ConfigurationCompon
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(value => {
         this.componentConfigService.updateConfigForKey<SimpleSearchConfigModel>(this.type, 'searchCadastralParcels', value);
+      });
+
+    this.searchResultMaxZoomControl.valueChanges
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        debounceTime(250),
+        filter(() => this.searchResultMaxZoomControl.valid),
+      )
+      .subscribe(value => {
+        // An empty field means no limit, which is saved as null so it replaces an earlier value
+        const maxZoom = typeof value === 'number' ? value : null;
+        this.componentConfigService.updateConfigForKey<SimpleSearchConfigModel>(this.type, 'searchResultMaxZoom', maxZoom);
       });
 
     loadCadastralMunicipalityList().then(list => this.allCadastralMunicipalitiesSubject.next(list));

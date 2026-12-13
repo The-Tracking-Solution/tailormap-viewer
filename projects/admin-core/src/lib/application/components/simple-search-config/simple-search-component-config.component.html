@@ -4,6 +4,15 @@
                                 i18n-titleLabel="@@admin-core.components.simple-search-title"
                                 titleLabel="Search title">
   <div class="form-wrapper">
+    <h2 i18n="@@admin-core.components.simple-search-results">Search results</h2>
+    <mat-form-field class="search-result-max-zoom">
+      <mat-label i18n="@@admin-core.components.simple-search-result-max-zoom">Maximum zoom level for search results</mat-label>
+      <input matInput type="number" min="0" [max]="maxZoomLevel" step="1" [formControl]="searchResultMaxZoomControl" />
+      <mat-hint i18n="@@admin-core.components.simple-search-result-max-zoom-hint">Leave empty for no limit. Users can still zoom in further by hand.</mat-hint>
+      @if (searchResultMaxZoomControl.invalid) {
+        <mat-error i18n="@@admin-core.components.simple-search-result-max-zoom-invalid">Enter a whole number from 0 to {{maxZoomLevel}}</mat-error>
+      }
+    </mat-form-field>
     <h2 i18n="@@admin-core.components.simple-search-pdok-settings">PDOK Location search settings</h2>
     <mat-expansion-panel [expanded]="true">
       <mat-expansion-panel-header>
