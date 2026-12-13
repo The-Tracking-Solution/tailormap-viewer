@@ -19,6 +19,19 @@
       @if (!featureType.primaryKeyAttribute) {
         <tm-error-message i18n="@@admin-core.catalog.feature-type-no-pk-warning" [show]="true" [friendlyError]="true">This feature type does not have a primary key.</tm-error-message>
       }
+      @if (!featureType.primaryKeyAttribute || featureType.settings.primaryKeyAttribute) {
+        <mat-form-field class="primary-key-attribute">
+          <mat-label i18n="@@admin-core.catalog.feature-type-primary-key-attribute">Primary key attribute</mat-label>
+          <mat-select [value]="(featureTypeSettings$ | async)?.primaryKeyAttribute ?? null"
+                      (selectionChange)="primaryKeyAttributeChanged($event.value)">
+            <mat-option [value]="null" i18n="@@admin-core.catalog.feature-type-primary-key-attribute-none">None</mat-option>
+            @for (attribute of primaryKeyCandidates; track attribute) {
+              <mat-option [value]="attribute">{{ attribute }}</mat-option>
+            }
+          </mat-select>
+          <mat-hint i18n="@@admin-core.catalog.feature-type-primary-key-attribute-hint">Used when the database has no primary key, for example for a view. The values must be unique and must not change. Refresh the feature source after saving.</mat-hint>
+        </mat-form-field>
+      }
       @if(featureType.writeable) {
         @if (featureType.defaultGeometryAttribute) {
           <tm-info-message i18n="@@admin-core.catalog.feature-type-editable-info">This feature type appears to be
