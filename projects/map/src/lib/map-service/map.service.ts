@@ -157,6 +157,11 @@ export class MapService {
     vectorLayerStyle?: MapStyleModel | ((feature: FeatureModel<T>) => MapStyleModel),
     config?: {
       zoomToFeature?: boolean | (() => boolean);
+      /**
+       * Maximum zoom level when zooming to the features with `zoomToFeature`. Limits only this automatic zoom: the
+       * features are still fitted when that needs less zoom, and the user can zoom in further by hand.
+       */
+      zoomToFeatureMaxZoom?: number;
       centerFeature?: boolean | (() => boolean);
       updateWhileAnimating?: boolean;
       followsLayerOrder?: boolean;
@@ -191,7 +196,7 @@ export class MapService {
           const shouldZoom = this.getBoolean(config?.zoomToFeature);
           const shouldCenter = this.getBoolean(config?.centerFeature);
           if (shouldZoom) {
-            this.map.zoomToFeatures(featureModels);
+            this.map.zoomToFeatures(featureModels, false, config?.zoomToFeatureMaxZoom);
           } else if (shouldCenter) {
             this.map.centerFeatures(featureModels);
           }

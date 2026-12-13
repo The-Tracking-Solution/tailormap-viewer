@@ -207,7 +207,11 @@ export class SimpleSearchComponent implements OnInit {
       crs: searchResult.projectionCode,
       attributes: {},
     });
-    return this.mapService.renderFeatures$('search-result-highlight', feature$, style, { zoomToFeature: true, updateWhileAnimating: true })
+    return this.mapService.renderFeatures$('search-result-highlight', feature$, style, {
+      zoomToFeature: true,
+      zoomToFeatureMaxZoom: this.config?.searchResultMaxZoom ?? undefined,
+      updateWhileAnimating: true,
+    })
       .pipe(takeUntil(timer(5000)));
   }
 

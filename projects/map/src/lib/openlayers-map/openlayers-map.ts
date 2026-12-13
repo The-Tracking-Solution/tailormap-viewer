@@ -294,12 +294,12 @@ export class OpenLayersMap implements MapViewerModel {
     });
   }
 
-  public zoomToFeatures(olFeatures: Feature<Geometry>[], flyTo = false) {
+  public zoomToFeatures(olFeatures: Feature<Geometry>[], flyTo = false, maxZoom?: number) {
     const totalExtent = this.getFeaturesExtent(olFeatures);
     if (!totalExtent) {
       return;
     }
-    this.zoomToExtent(totalExtent, undefined, flyTo);
+    this.zoomToExtent(totalExtent, maxZoom, flyTo);
   }
 
   public zoomToGeometry(geom?: Geometry, maxZoom?: number) {
