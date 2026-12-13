@@ -20,4 +20,10 @@ export interface SimpleSearchConfigModel extends ComponentBaseConfigModel {
    * not need the list of all kadastrale gemeenten. Empty or undefined means no restriction.
    */
   cadastralMunicipalities?: CadastralMunicipalityModel[];
+  /**
+   * Maximum zoom level for the automatic zoom to a selected search result, so a point is not zoomed in to the maximum
+   * zoom level of the map. Larger results are still fitted, and the user can zoom in further by hand. Undefined or null
+   * means no limit.
+   */
+  searchResultMaxZoom?: number | null;
 }

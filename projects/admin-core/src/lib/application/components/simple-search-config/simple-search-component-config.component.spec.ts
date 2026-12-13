@@ -25,6 +25,28 @@ const getDeleteButton = (label: string) => {
 
 describe('SimpleSearchComponentConfigComponent', () => {
 
+  test('shows and saves the maximum zoom level for search results', async () => {
+    const { updateConfigForKey } = await setup({ enabled: true, searchResultMaxZoom: 15 });
+    const input = screen.getByRole('spinbutton', { name: 'Maximum zoom level for search results' });
+    expect(input).toHaveValue(15);
+    await userEvent.clear(input);
+    await userEvent.type(input, '18');
+    await vi.waitFor(() => expect(updateConfigForKey).toHaveBeenLastCalledWith(BaseComponentTypeEnum.SIMPLE_SEARCH, 'searchResultMaxZoom', 18));
+  });
+
+  test('saves an empty maximum zoom level as no limit and does not save an invalid value', async () => {
+    const { updateConfigForKey } = await setup({ enabled: true, searchResultMaxZoom: 15 });
+    const input = screen.getByRole('spinbutton', { name: 'Maximum zoom level for search results' });
+    await userEvent.clear(input);
+    await vi.waitFor(() => expect(updateConfigForKey).toHaveBeenLastCalledWith(BaseComponentTypeEnum.SIMPLE_SEARCH, 'searchResultMaxZoom', null));
+    updateConfigForKey.mockClear();
+    await userEvent.type(input, '99');
+    await userEvent.tab();
+    expect(await screen.findByText('Enter a whole number from 0 to 30')).toBeInTheDocument();
+    await new Promise(resolve => setTimeout(resolve, 300));
+    expect(updateConfigForKey).not.toHaveBeenCalledWith(BaseComponentTypeEnum.SIMPLE_SEARCH, 'searchResultMaxZoom', 99);
+  });
+
   test('saves the search cadastral parcels toggle and defaults to off', async () => {
     const { updateConfigForKey } = await setup();
     const toggle = screen.getByRole('switch', { name: /Search cadastral parcels/ });

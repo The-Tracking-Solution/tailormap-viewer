@@ -77,6 +77,31 @@ describe('MapService', () => {
       expect(await renderFeature('POINT(556597 6800125)')).toEqual([ 556597, 6800125 ]);
     });
 
+    const renderAndZoom = async (config: { zoomToFeature?: boolean; zoomToFeatureMaxZoom?: number }) => {
+      const vectorLayer = new VectorLayer({ source: new VectorSource() });
+      vi.spyOn(OpenLayersMap.prototype, 'getLayerManager$').mockReturnValue(of({ addLayer: () => vectorLayer, removeLayer: vi.fn() } as any));
+      vi.spyOn(OpenLayersMap.prototype, 'getProjection$').mockReturnValue(of(getProjection('EPSG:3857')!));
+      const zoomSpy = vi.spyOn(OpenLayersMap.prototype, 'zoomToFeatures').mockImplementation(() => undefined);
+      const service = TestBed.inject(MapService);
+      await firstValueFrom(service.renderFeatures$('test-layer', of({ __fid: '1', attributes: {}, geometry: 'POINT(1 2)' }), undefined, config));
+      return zoomSpy;
+    };
+
+    test('zooms to the feature without a maximum zoom level by default', async () => {
+      const zoomSpy = await renderAndZoom({ zoomToFeature: true });
+      expect(zoomSpy).toHaveBeenCalledWith(expect.any(Array), false, undefined);
+    });
+
+    test('passes the maximum zoom level when zooming to the feature', async () => {
+      const zoomSpy = await renderAndZoom({ zoomToFeature: true, zoomToFeatureMaxZoom: 18 });
+      expect(zoomSpy).toHaveBeenCalledWith(expect.any(Array), false, 18);
+    });
+
+    test('does not zoom when zoomToFeature is off, even with a maximum zoom level', async () => {
+      const zoomSpy = await renderAndZoom({ zoomToFeatureMaxZoom: 18 });
+      expect(zoomSpy).not.toHaveBeenCalled();
+    });
+
   });
 
 });

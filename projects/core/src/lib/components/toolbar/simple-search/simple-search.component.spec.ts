@@ -12,8 +12,9 @@ import { getMapServiceMock } from '../../../test-helpers/map-service.mock';
 import { provideMockStore } from '@ngrx/store/testing';
 import { coreStateKey, initialCoreState } from '../../../state/core.state';
 import { MobileLayoutService } from '../../../services/viewer-layout/mobile-layout.service';
+import { SimpleSearchConfigModel } from '@tailormap-viewer/api';
 
-const setup = async () => {
+const setup = async (config: SimpleSearchConfigModel = { enabled: true, municipalities: ['Utrecht'] }) => {
   const mockedSearchService = {
     search$: vi.fn(() => of<SearchResultModel[]>([{
       id: 'test',
@@ -36,7 +37,7 @@ const setup = async () => {
         [coreStateKey]: {
           ...initialCoreState,
           viewer: {
-            components: [{ type: 'SIMPLE_SEARCH', config: { enabled: true, municipalities: ['Utrecht'] } }],
+            components: [{ type: 'SIMPLE_SEARCH', config }],
           },
         },
       } }),
@@ -68,6 +69,20 @@ describe('SimpleSearchComponent', () => {
     expect(mapService.renderFeatures$).toHaveBeenCalled();
     const renderFeaturesCall = (mapService.renderFeatures$ as Mock).mock.calls[0];
     expect(renderFeaturesCall[0]).toEqual('search-result-highlight');
+    expect(renderFeaturesCall[3]).toEqual(expect.objectContaining({ zoomToFeature: true, zoomToFeatureMaxZoom: undefined }));
+    vi.useRealTimers();
+  });
+
+  test('limits the automatic zoom to a search result to the configured maximum zoom level', async () => {
+    vi.useFakeTimers();
+    const ue = userEvent.setup({ advanceTimers: vi.advanceTimersByTimeAsync });
+    const { mapService } = await setup({ enabled: true, searchResultMaxZoom: 12 });
+    await ue.click(await screen.findByLabelText('Search location'));
+    await ue.type(await screen.findByRole('combobox'), 'Street');
+    vi.advanceTimersByTime(1500);
+    await ue.click(await screen.findByText('Better result'));
+    const renderFeaturesCall = (mapService.renderFeatures$ as Mock).mock.calls[0];
+    expect(renderFeaturesCall[3]).toEqual(expect.objectContaining({ zoomToFeature: true, zoomToFeatureMaxZoom: 12 }));
     vi.useRealTimers();
   });
 

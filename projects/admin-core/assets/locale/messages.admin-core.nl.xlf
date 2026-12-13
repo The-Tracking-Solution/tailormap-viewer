@@ -1865,6 +1865,22 @@
         <source>PDOK Location search settings</source>
         <target>PDOK locatiezoeker instellingen</target>
       </trans-unit>
+      <trans-unit id="admin-core.components.simple-search-result-max-zoom" datatype="html">
+        <source>Maximum zoom level for search results</source>
+        <target>Maximaal zoomniveau voor zoekresultaten</target>
+      </trans-unit>
+      <trans-unit id="admin-core.components.simple-search-result-max-zoom-hint" datatype="html">
+        <source>Leave empty for no limit. Users can still zoom in further by hand.</source>
+        <target>Leeg laten voor geen beperking. Gebruikers kunnen daarna zelf verder inzoomen.</target>
+      </trans-unit>
+      <trans-unit id="admin-core.components.simple-search-result-max-zoom-invalid" datatype="html">
+        <source>Enter a whole number from 0 to <x id="INTERPOLATION" equiv-text="{{maxZoomLevel}}"/></source>
+        <target>Voer een geheel getal van 0 tot en met <x id="INTERPOLATION" equiv-text="{{maxZoomLevel}}"/> in</target>
+      </trans-unit>
+      <trans-unit id="admin-core.components.simple-search-results" datatype="html">
+        <source>Search results</source>
+        <target>Zoekresultaten</target>
+      </trans-unit>
       <trans-unit id="admin-core.components.simple-search-title" datatype="html">
         <source>Search title</source>
         <target>Zoeken titel</target>
