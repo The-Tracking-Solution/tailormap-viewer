@@ -84,7 +84,7 @@ describe('FeatureTypeFormComponent', () => {
   test('should offer a primary key attribute for a JDBC feature type without primary key', async () => {
     await setup(undefined, true);
     expect(await screen.findByText('This feature type does not have a primary key.')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('combobox'));
+    await userEvent.click(screen.getByRole('combobox', { name: 'Primary key attribute' }));
     expect(await screen.findByRole('option', { name: 'id' })).toBeInTheDocument();
     expect(screen.queryByRole('option', { name: 'geom' })).not.toBeInTheDocument();
   });
